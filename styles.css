@@ -478,6 +478,14 @@ dialog::backdrop {
     padding: 25px;
 }
 
+.dialog-content a {
+    text-decoration: underline;
+}
+
+.dialog-content a:hover {
+    color: var(--white);
+}
+
 .dialog-close {
     float: right;
     width: 44px;
