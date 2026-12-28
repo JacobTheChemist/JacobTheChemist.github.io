@@ -22,7 +22,25 @@ window.addEventListener('hashchange', () => {
     syncDialog();
 });
 
+function ageOn(today) {
+    const birth = { year: 2005, month: 2, day: 21 };
+    const month = today.getMonth() + 1; // JavaScript counts months from 0
+    const hadBirthday = month > birth.month || (month === birth.month && today.getDate() >= birth.day);
+    return today.getFullYear() - birth.year - (hadBirthday ? 0 : 1);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    // The age and year written in the HTML are only fallbacks for when this does not run
+    const age = document.getElementById('age');
+    if (age) {
+        age.textContent = ageOn(new Date());
+    }
+
+    const year = document.getElementById('year');
+    if (year) {
+        year.textContent = new Date().getFullYear();
+    }
+
     document.querySelectorAll('dialog').forEach(dialog => {
         dialog.addEventListener('click', event => {
             // A click on the dialog itself, not its content, is a click outside

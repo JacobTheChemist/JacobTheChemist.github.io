@@ -1,5 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Space+Mono&display=swap');
 
+/* Site colors. Change a color here and it changes everywhere. */
+:root {
+    --dark: #001F3F;  /* background */
+    --mid: #023E58;   /* borders and hover */
+    --blue: #41C6FF;  /* text, links and buttons */
+    --light: #E0F7FF; /* card text */
+    --white: #F0FAFF; /* button hover */
+}
+
 /* Reset some default browser styles */
 * {
     margin: 0;
@@ -10,8 +19,8 @@
 /* Set default font and background color */
 body {
     font-family: 'Space Mono', monospace;
-    background-color: #001F3F;
-    color: #41C6FF;
+    background-color: var(--dark);
+    color: var(--blue);
     line-height: 1.6;
     display: flex;
     flex-direction: column;
@@ -29,9 +38,9 @@ footer {
     margin-top: auto; /* Keep the footer at the bottom of short pages */
     text-align: left;
     padding: 0 30px;
-    background-color: #001F3F;
-    color: #41C6FF;
-    border-top: 1px solid #023E58;
+    background-color: var(--dark);
+    color: var(--blue);
+    border-top: 1px solid var(--mid);
     height: 60px;
     display: flex;
     align-items: center;
@@ -42,26 +51,31 @@ footer p {
     margin: 0;
 }
 
+/* Space Mono draws the copyright sign small and raised, so use another font for it */
+.copyright {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
 /* Default styling for headings */
 h1, h2, h3 {
     margin-bottom: 20px;
-    color: #41C6FF;
+    color: var(--blue);
 }
 
 /* Default styling for paragraphs */
 p {
     margin-bottom: 20px;
-    color: #41C6FF;
+    color: var(--blue);
 }
 
 /* Default styling for links */
 a {
-    color: #41C6FF;
+    color: var(--blue);
     text-decoration: none;            
 }
 
 a:hover {
-    color: #e0f7ff;
+    color: var(--light);
 }
 
 /* Default styling for lists */
@@ -104,7 +118,7 @@ button {
 /* Mobile Navbar */
 .mobile-navbar {
     display: none; /* Hide by default */
-    background-color: #001F3F;
+    background-color: var(--dark);
     z-index: 2;
 }
 
@@ -155,7 +169,7 @@ button {
     list-style-type: none;
     margin: 0; /* Remove default margin */
     padding: 0; /* Remove default padding */
-    border-bottom: 1px solid #023E58;
+    border-bottom: 1px solid var(--mid);
 }
 
 .navbar a, .navbar button {
@@ -169,17 +183,17 @@ button {
     align-items: center; /* Center text vertically */
     text-align: center;
     z-index: 2;
-    background-color: #001F3F;
+    background-color: var(--dark);
 }
 
 .desktop-navbar a {
-    border-right: 1px solid #023e58;
+    border-right: 1px solid var(--mid);
 }
 
 .navbar a:hover {
-    background-color: #023e58;
-    border-bottom: 1px solid #41C6FF; /* Change border color on hover */
-    /* box-shadow: 0 0 5px #41C6FF; */
+    background-color: var(--mid);
+    border-bottom: 1px solid var(--blue); /* Change border color on hover */
+    /* box-shadow: 0 0 5px var(--blue); */
 }
 
 .navbar button {
@@ -188,43 +202,43 @@ button {
     height: 60px; /* Make links fill the height of the navbar */
     padding: 0 1em; /* Adjust padding as needed */
     line-height: 60px; /* Adjusted to match button height */
-    background-color: #001F3F;
-    color: #41C6FF;
+    background-color: var(--dark);
+    color: var(--blue);
     width: 100%;
 }
 
 .mobile-navbar button {
-    border-bottom: 1px solid #023e58; /* Added transparent border */
+    border-bottom: 1px solid var(--mid); /* Added transparent border */
 }
 
 .mobile-navbar a {
-    border-right: 1px solid #023E58;
+    border-right: 1px solid var(--mid);
 }
 
 .mobile-navbar .dropdown button {
-    border-bottom: 1px solid #023e58; /* Added transparent border */
+    border-bottom: 1px solid var(--mid); /* Added transparent border */
     text-align: left;
 }
 
 .mobile-navbar a {
-    border-bottom: 1px solid #023E58;
+    border-bottom: 1px solid var(--mid);
 }
 
 
 .navbar button:hover {
-    background-color: #023e58;
-    border-bottom: 1px solid #41C6FF; /* Added transparent border */
+    background-color: var(--mid);
+    border-bottom: 1px solid var(--blue); /* Added transparent border */
 }
 
 .navbar .dropdown{
     position: relative;
-    border-right: 1px solid #023E58;
+    border-right: 1px solid var(--mid);
 }
 
 .navbar .dropdown-content {
     display: none;
     position: absolute;
-    background-color: #001F3F;
+    background-color: var(--dark);
     top: 100%;
     left: 0;
     width: 200px;
@@ -239,7 +253,7 @@ button {
 .navbar ul.collapsed {
     display: flex; /* Show the list when collapsed */
     flex-direction: column; /* Stack items vertically */
-    border: 1px solid #023e58; /* Add border around the navbar */
+    border: 1px solid var(--mid); /* Add border around the navbar */
 }
 
 .navbar .toggle-button {
@@ -260,11 +274,11 @@ button {
 }
 
 .navbar .dropdown-content a {
-    border-bottom: 1px solid #023E58;
-    border-left: 1px solid #023E58;
+    border-bottom: 1px solid var(--mid);
+    border-left: 1px solid var(--mid);
 }
 .navbar .dropdown-content a:hover {
-    border-bottom: 1px solid #41C6FF;
+    border-bottom: 1px solid var(--blue);
 }
 
 
@@ -335,9 +349,9 @@ button {
 
 .note {
     padding: 15px 20px;
-    border-left: 3px solid #41C6FF;
-    background-color: #023E58;
-    color: #E0F7FF;
+    border-left: 3px solid var(--blue);
+    background-color: var(--mid);
+    color: var(--light);
 }
 
 /* Buttons */
@@ -349,20 +363,20 @@ button {
 
 .button {
     padding: 10px 20px;
-    border: 1px solid #41C6FF;
+    border: 1px solid var(--blue);
     border-radius: 5px;
-    background-color: #41C6FF;
-    color: #001F3F;
+    background-color: var(--blue);
+    color: var(--dark);
 }
 
 .button:hover {
-    background-color: #F0FAFF;
-    color: #001F3F;
+    background-color: var(--white);
+    color: var(--dark);
 }
 
 .button-outline {
     background-color: transparent;
-    color: #41C6FF;
+    color: var(--blue);
 }
 
 /* Main skills */
@@ -376,12 +390,12 @@ button {
     display: flex;
     flex-direction: column;
     padding: 25px;
-    border: 1px solid #023E58;
+    border: 1px solid var(--mid);
     box-shadow: 0 0 10px 0 #000000;
 }
 
 .card p {
-    color: #E0F7FF;
+    color: var(--light);
 }
 
 .card-more {
@@ -389,11 +403,19 @@ button {
     text-decoration: underline;
 }
 
-.card:hover, .tile:hover {
-    border-color: #41C6FF;
+a.card:hover, .tile:hover {
+    border-color: var(--blue);
 }
 
-/* Smaller "A taky..." links */
+.prices {
+    margin-bottom: 20px;
+}
+
+.prices .card {
+    padding-bottom: 5px;
+}
+
+/* Smaller "Další zájmy" links */
 .tiles {
     display: flex;
     flex-wrap: wrap;
@@ -402,7 +424,7 @@ button {
 
 .tile {
     padding: 10px 16px;
-    border: 1px solid #023E58;
+    border: 1px solid var(--mid);
     border-radius: 5px;
 }
 
@@ -411,7 +433,7 @@ button {
 }
 
 a:focus-visible, button:focus-visible {
-    outline: 2px solid #F0FAFF;
+    outline: 2px solid var(--white);
     outline-offset: 2px;
 }
 
@@ -420,9 +442,9 @@ dialog {
     width: min(700px, calc(100% - 30px));
     max-height: 85dvh;
     margin: auto;
-    border: 1px solid #41C6FF;
-    background-color: #001F3F;
-    color: #41C6FF;
+    border: 1px solid var(--blue);
+    background-color: var(--dark);
+    color: var(--blue);
     overflow-y: auto;
 }
 
@@ -440,12 +462,12 @@ dialog::backdrop {
     height: 44px;
     margin: -10px -10px 0 10px;
     background: none;
-    color: #41C6FF;
+    color: var(--blue);
     font-size: 28px;
 }
 
 .dialog-close:hover {
-    color: #F0FAFF;
+    color: var(--white);
 }
 
 .gallery {

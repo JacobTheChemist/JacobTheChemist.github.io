@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jakub Červenka</title>
-    <meta name="description" content="Jakub Červenka: student fyzikální chemie na VŠCHT, IT, doučování a barmanství.">
-    <link rel="stylesheet" href="/styles.css">
+    <meta name="description" content="Jakub Červenka: student fyzikální a výpočetní chemie na VŠCHT, IT, doučování a barmanství.">
+    <link rel="stylesheet" href="/styles.css?v=5">
     <link rel="icon" href="/icons/my icons/icon.svg" type="image/svg+xml">
-    <script src="/main.js"></script>
+    <script src="/main.js?v=4"></script>
 </head>
 <body style="min-height: 99.9dvh;">
     <header>
@@ -23,7 +23,6 @@
                                 <a href="/chemie-a-veda">Chemie a věda</a>
                                 <a href="/doucovani">Doučování</a>
                                 <a href="/barman">Barman</a>
-                                <a href="/ostatni">Ostatní</a>
                             </div>
                         </button>
                     </div>
@@ -47,7 +46,6 @@
                                 <a href="/chemie-a-veda">Chemie a věda</a>
                                 <a href="/doucovani">Doučování</a>
                                 <a href="/barman">Barman</a>
-                                <a href="/ostatni">Ostatní</a>
                             </div>
                         </button>
                     </div>
@@ -61,7 +59,8 @@
     <main class="page">
         <section class="intro">
             <h1>Jakub Červenka</h1>
-            <p>Ahoj, jsem Kuba. Studuju fyzikální chemii na VŠCHT, starám se o vlastní servery a ve volném čase míchám koktejly.</p>
+            <p>Jmenuji se Jakub Červenka a studuji obor Fyzikální a výpočetní chemie na VŠCHT. Předtím jsem vystudoval obor Chemik operátor – farmaceutická výroba v Neratovicích.</p>
+            <p>Kromě chemie se věnuji IT, doučování matematiky a chemie a jsem certifikovaným barmanem.</p>
             <div class="actions">
                 <a class="button" href="mailto:cervenka.jakub@post.cz">Napište mi</a>
                 <a class="button button-outline" href="/o-mne">O mně</a>
@@ -69,40 +68,40 @@
         </section>
 
         <section>
-            <h2>Čemu se věnuju</h2>
+            <h2>Čemu se věnuji</h2>
             <div class="cards">
                 <a class="card" href="/chemie-a-veda">
                     <h3>Chemie a věda</h3>
-                    <p>Studuju fyzikální chemii a na různých akcích předvádím pokusy, od sloní pasty po hořící ruce.</p>
-                    <span class="card-more">Prohlédnout pokusy</span>
+                    <p>Chemii studuji a na různých akcích předvádím chemické experimenty, například sloní pastu nebo modrý plamen.</p>
+                    <span class="card-more">Moje oblíbené experimenty</span>
                 </a>
                 <a class="card" href="/IT">
                     <h3>IT</h3>
-                    <p>Linux, Docker, Python a Git. Starám se o vlastní server, stavím počítače a hledám, co v nich nefunguje.</p>
+                    <p>Mám zkušenosti s Linuxem, Dockerem, Pythonem a Gitem. Spravuji vlastní server a sestavuji a opravuji počítače.</p>
                     <span class="card-more">Moje IT zkušenosti</span>
                 </a>
                 <a class="card" href="/doucovani">
                     <h3>Doučování</h3>
-                    <p>Matematika a chemie, vysvětlené krok za krokem. Právě přijímám nové studenty.</p>
-                    <span class="card-more">Jak doučuju</span>
+                    <p>Doučuji středoškolskou matematiku a chemii, osobně i online. Momentálně přijímám nové studenty.</p>
+                    <span class="card-more">Více o doučování</span>
                 </a>
                 <a class="card" id="barman" href="/barman">
                     <h3>Barman</h3>
-                    <p>Certifikovaný barman. Namíchám klasiku i koktejl na míru, ale kávu mi raději nesvěřujte.</p>
+                    <p>Absolvoval jsem kurz Barového institutu. Připravuji klasické drinky i originální koktejly na míru.</p>
                     <span class="card-more">Více o barmanství</span>
                 </a>
             </div>
         </section>
 
         <section>
-            <h2>A taky…</h2>
+            <h2>Další zájmy</h2>
             <div class="tiles">
-                <a class="tile" href="/ostatni/#vareni">Vařím</a>
-                <a class="tile" href="/ostatni/#oprava-jizdnich-kol">Opravuju kola</a>
-                <a class="tile" href="/ostatni/#sachy">Hraju šachy</a>
-                <a class="tile" href="/ostatni/#online-event-koordinator">Pořádám akce na Discordu</a>
-                <a class="tile" href="/ostatni/#sprava-socialnich-siti">Spravuju sociální sítě</a>
-                <a class="tile" href="/ostatni/#kralupsky-harvard">Bojoval jsem za Kralupský Harvard</a>
+                <a class="tile" href="#vareni">Vaření</a>
+                <a class="tile" href="#oprava-jizdnich-kol">Oprava jízdních kol</a>
+                <a class="tile" href="#sachy">Šachy</a>
+                <a class="tile" href="#online-event-koordinator">Pořádání online akcí</a>
+                <a class="tile" href="#sprava-socialnich-siti">Správa sociálních sítí</a>
+                <a class="tile" href="#kralupsky-harvard">Kralupský Harvard</a>
             </div>
         </section>
 
@@ -118,7 +117,60 @@
     </main>
 
     <footer class="bottom-panel">
-        <p>&copy; 2027 Jakub Červenka</p>
+        <p><span class="copyright">&copy;</span> 2024–<span id="year">2027</span> Jakub Červenka</p>
     </footer>
+
+    <dialog id="vareni" aria-labelledby="vareni-nadpis">
+        <div class="dialog-content">
+            <button type="button" class="dialog-close" aria-label="Zavřít">&times;</button>
+            <h2 id="vareni-nadpis">Vaření</h2>
+            <p>Rád vařím. Nejraději se inspiruju nějakým fastfoodem, který se pokouším doma replikovat, ale dokážu také vařit normální jídla.</p>
+        </div>
+    </dialog>
+    <dialog id="oprava-jizdnich-kol" aria-labelledby="oprava-jizdnich-kol-nadpis">
+        <div class="dialog-content">
+            <button type="button" class="dialog-close" aria-label="Zavřít">&times;</button>
+            <h2 id="oprava-jizdnich-kol-nadpis">Oprava jízdních kol</h2>
+            <p>Dokážu opravit většinu normálních problémů s kolem. Není pro mě problém si vyměnit pláště, vyměnit si brzdové destičky, nastavit si přehazovačky či si dofouknout duše.</p>
+        </div>
+    </dialog>
+    <dialog id="sachy" aria-labelledby="sachy-nadpis">
+        <div class="dialog-content">
+            <button type="button" class="dialog-close" aria-label="Zavřít">&times;</button>
+            <h2 id="sachy-nadpis">Šachy</h2>
+            <p>Už jsem hrál v jednom turnaji v Neratovicích. Nebyl jsem ale zaregistrovaný.</p>
+        </div>
+    </dialog>
+    <dialog id="online-event-koordinator" aria-labelledby="online-event-koordinator-nadpis">
+        <div class="dialog-content">
+            <button type="button" class="dialog-close" aria-label="Zavřít">&times;</button>
+            <h2 id="online-event-koordinator-nadpis">Online event koordinátor</h2>
+            <p>Jak už jsem zmiňoval v sekci správa sociálních sítí, vlastním Discord server (ano, furt jsem Discord mod), na kterém pořádám různé herní i neherní akce. Ono to může připadat jednoduché, ale opak je pravdou.</p>
+            <p>Sehnat přes 15-20 lidí, aby všichni přišli v jednu dobu. Počítat s tím, že někdo nepřijde, a co udělat potom, jestli sehnat náhradníka nebo jim dát nějakou výhodu.</p>
+            <p>Zařídit pořadí a rozdělení týmů, sehnat odměny a všechno férově rozdělit, tak aby nikdo neměl žádnou neférovou výhodu. Je to složité, ale mám s tím spoustu zkušeností.</p>
+        </div>
+    </dialog>
+    <dialog id="sprava-socialnich-siti" aria-labelledby="sprava-socialnich-siti-nadpis">
+        <div class="dialog-content">
+            <button type="button" class="dialog-close" aria-label="Zavřít">&times;</button>
+            <h2 id="sprava-socialnich-siti-nadpis">Správa sociálních sítí</h2>
+            <p>Jsem z generace Z. Během mých teenagerovských let jsem se dostal na internet, a od té doby tam žiju. Začalo to hraním her s kámošema a potřebou komunikovat.</p>
+            <p>Rodiče nám zakázali volat přes telefon, protože jsme provolali velké množství peněz. Potom jsme našli Skype, kvalita byla špatná a po hodině vypadlo spojení, tak jsme přešli na veřejný Teamspeak server.</p>
+            <p>Během začátku Covidu jsme si založili soukromý Discord, kam jsme pozvali kámoše, kteří pozvali další kámoše a ti také pozvali svoje kámoše a dostali jsme se do dnešní doby.</p>
+            <p>Vlastním Discord server (ano, jsem Discord mod) s 150 lidmi. Mojí politikou je zachovat všem uživatelům co největší svobody bez možnosti omezování ostatních. Několikrát jsem musel řešit různé neshody mezi lidma.</p>
+            <p>Spravuju 3 svoje Instagramy a dokážu spravovat sociální sítě menším firmám.</p>
+        </div>
+    </dialog>
+    <dialog id="kralupsky-harvard" aria-labelledby="kralupsky-harvard-nadpis">
+        <div class="dialog-content">
+            <button type="button" class="dialog-close" aria-label="Zavřít">&times;</button>
+            <h2 id="kralupsky-harvard-nadpis">Kralupský Harvard</h2>
+            <p>Kralupský Harvard byla moje bývalá střední škola, jedna ze dvou středních škol v Kralupech. Dodnes si myslím, že její zrušení bylo zbytečné. Spoustu základních škol bylo postaveno kvůli demografické vlně dětí a my zrušíme jednu ze dvou středních škol v Kralupech, zrovna když si děti z této vlny hledají střední školy.</p>
+            <p>My studenti z již bývalého Kralupského Harvardu jsme se tehdy sjednotili a sesbírali jsme kolem 6000 podpisů, 1700 <a href="https://www.petice.com/petice_za_zachovani_so_a_sou_kralupy_nad_vltavou" target="_blank">tady online</a> a přes 4000 osobně.</p>
+            <p>Shromáždili jsme se dokonce i před krajským úřadem Středočeského kraje v Praze, kde jsme v mrazivém dnu rozhodnutí o budoucnosti naší školy protestovali. Odhlasovali uvědomění o naší petici a potom naši školu zavřeli.</p>
+            <p>Kontaktoval jsem přes 70 různých politiků a vlivných osob, z nichž se o naši situaci zajímala jen tehdejší europoslankyně Radka Maxová. Měla v plánu se i v naší škole zastavit, ale to nevím, jestli se nakonec stalo.</p>
+            <p>Tuhle kategorii budu postupem času ještě rozšiřovat.</p>
+        </div>
+    </dialog>
 </body>
 </html>
