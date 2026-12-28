@@ -433,14 +433,6 @@ a.card:hover, .tile:hover {
     border-color: var(--blue);
 }
 
-.prices {
-    margin-bottom: 20px;
-}
-
-.prices .card {
-    padding-bottom: 5px;
-}
-
 /* Smaller "Další zájmy" links */
 .tiles {
     display: flex;
