@@ -62,6 +62,21 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
+    // Buttons next to an email address copy it
+    document.querySelectorAll('.copy').forEach(button => {
+        const address = button.previousElementSibling;
+        button.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(address.textContent);
+                button.textContent = 'Zkopírováno';
+                setTimeout(() => { button.textContent = 'Kopírovat'; }, 2000);
+            } catch {
+                // Copying is not allowed here, so select the address instead
+                window.getSelection().selectAllChildren(address);
+            }
+        });
+    });
+
     // On phones, the "collapsed" class means the menu is open
     const toggleButton = document.querySelector('.toggle-button');
     if (toggleButton) {

@@ -379,6 +379,32 @@ button {
     color: var(--blue);
 }
 
+/* Email address with a copy button */
+.email {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+
+.actions + .email {
+    margin-top: 20px;
+}
+
+.copy {
+    padding: 4px 10px;
+    border: 1px solid var(--blue);
+    border-radius: 5px;
+    background-color: var(--blue);
+    color: var(--dark);
+    font: inherit;
+    font-size: 0.85em;
+}
+
+.copy:hover {
+    background-color: var(--white);
+}
+
 /* Main skills */
 .cards {
     display: grid;
@@ -426,10 +452,6 @@ a.card:hover, .tile:hover {
     padding: 10px 16px;
     border: 1px solid var(--mid);
     border-radius: 5px;
-}
-
-.contact {
-    margin-bottom: 20px;
 }
 
 a:focus-visible, button:focus-visible {
