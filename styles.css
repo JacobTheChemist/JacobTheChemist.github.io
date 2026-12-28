@@ -429,6 +429,10 @@ button {
     text-decoration: underline;
 }
 
+.certificate img {
+    margin-bottom: 20px;
+}
+
 a.card:hover, .tile:hover {
     border-color: var(--blue);
 }
