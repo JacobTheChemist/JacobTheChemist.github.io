@@ -1,0 +1,482 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono&display=swap');
+
+/* Site colors. Change a color here and it changes everywhere. */
+:root {
+    --dark: #001F3F;  /* background */
+    --mid: #023E58;   /* borders and hover */
+    --blue: #41C6FF;  /* text, links and buttons */
+    --light: #E0F7FF; /* card text */
+    --white: #F0FAFF; /* button hover */
+}
+
+/* Reset some default browser styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Set default font and background color */
+body {
+    font-family: 'Space Mono', monospace;
+    background-color: var(--dark);
+    color: var(--blue);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Header and footer styling */
+header {
+    width: 100%;
+    height: 60px;
+}
+
+footer {
+    width: 100%;
+    margin-top: auto; /* Keep the footer at the bottom of short pages */
+    text-align: left;
+    padding: 0 30px;
+    background-color: var(--dark);
+    color: var(--blue);
+    border-top: 1px solid var(--mid);
+    height: 60px;
+    display: flex;
+    align-items: center;
+}
+
+footer p {
+    line-height: 60px;
+    margin: 0;
+}
+
+/* Space Mono draws the copyright sign small and raised, so use another font for it */
+.copyright {
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Default styling for headings */
+h1, h2, h3 {
+    margin-bottom: 20px;
+    color: var(--blue);
+}
+
+/* Default styling for paragraphs */
+p {
+    margin-bottom: 20px;
+    color: var(--blue);
+}
+
+/* Default styling for links */
+a {
+    color: var(--blue);
+    text-decoration: none;            
+}
+
+a:hover {
+    color: var(--light);
+}
+
+/* Default styling for lists */
+ul {
+    list-style: none;
+}
+
+/* Default styling for images */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Default styling for buttons */
+button {
+    display: inline-block;
+    cursor: pointer;
+    border: none;
+}
+
+/* .instagram-media {
+    display: flex;
+    justify-content: space-between;
+} */
+.instagram-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1em;
+    justify-content: center;
+    align-items: center;
+    padding: 0 1em;
+}
+
+/* Desktop Navbar */
+.desktop-navbar {
+    display: flex; /* Use flexbox for layout */
+    align-items: center; /* Center items vertically */
+}
+
+/* Mobile Navbar */
+.mobile-navbar {
+    display: none; /* Hide by default */
+    background-color: var(--dark);
+    z-index: 2;
+}
+
+/* Show mobile navbar on smaller screens */
+@media (max-width: 768px) {
+    .desktop-navbar {
+        display: none; /* Hide desktop navbar */
+    }
+    .mobile-navbar {
+        display: flex; /* Show mobile navbar */
+        flex-direction: column; /* Stack items vertically */
+    }
+}
+
+/* Container for home icon and JS button */
+.navbar .button-container {
+    display: flex; /* Use flexbox for layout */
+    justify-content: space-between; /* Space between items */
+    align-items: center; /* Center items vertically */
+    width: 100%; /* Full width */
+}
+
+/* Adjust navbar positioning */
+.navbar {
+    position: relative; /* Keep navbar relative */
+    /* ... existing styles ... */
+}
+
+/* Hide other links by default */
+.navbar ul {
+    display: none; /* Hide by default */
+    position: absolute; /* Position it below the button */
+    top: 100%; /* Position it below the button */
+    left: 0; /* Align to the left */
+    right: 0; /* Stretch to the right */
+}
+
+/* Show links when JS button is clicked */
+.navbar ul.show {
+    display: flex; /* Show links in flex layout */
+    flex-direction: column; /* Stack links vertically */
+    /* Additional styles for dropdown */
+}
+
+.navbar ul {
+    display: flex;
+    flex-direction: row;
+    list-style-type: none;
+    margin: 0; /* Remove default margin */
+    padding: 0; /* Remove default padding */
+    border-bottom: 1px solid var(--mid);
+}
+
+.navbar a, .navbar button {
+    padding: 0.5em 1em; /* Adjust padding as needed */
+}
+
+.navbar a {
+    height: 60px; /* Make links fill the height of the navbar */
+    padding: 0 1em; /* Adjust padding as needed */
+    display: flex; /* Use flex to center text */
+    align-items: center; /* Center text vertically */
+    text-align: center;
+    z-index: 2;
+    background-color: var(--dark);
+}
+
+.desktop-navbar a {
+    border-right: 1px solid var(--mid);
+}
+
+.navbar a:hover {
+    background-color: var(--mid);
+    border-bottom: 1px solid var(--blue); /* Change border color on hover */
+    /* box-shadow: 0 0 5px var(--blue); */
+}
+
+.navbar button {
+    font-family: 'Space Mono', monospace; /* Match font */
+    font-size: 1em; /* Adjust size as needed */
+    height: 60px; /* Make links fill the height of the navbar */
+    padding: 0 1em; /* Adjust padding as needed */
+    line-height: 60px; /* Adjusted to match button height */
+    background-color: var(--dark);
+    color: var(--blue);
+    width: 100%;
+}
+
+.mobile-navbar button {
+    border-bottom: 1px solid var(--mid); /* Added transparent border */
+}
+
+.mobile-navbar a {
+    border-right: 1px solid var(--mid);
+}
+
+.mobile-navbar .dropdown button {
+    border-bottom: 1px solid var(--mid); /* Added transparent border */
+    text-align: left;
+}
+
+.mobile-navbar a {
+    border-bottom: 1px solid var(--mid);
+}
+
+
+.navbar button:hover {
+    background-color: var(--mid);
+    border-bottom: 1px solid var(--blue); /* Added transparent border */
+}
+
+.navbar .dropdown{
+    position: relative;
+    border-right: 1px solid var(--mid);
+}
+
+.navbar .dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: var(--dark);
+    top: 100%;
+    left: 0;
+    width: 200px;
+    z-index: 5;
+    box-shadow: 0px 0px 5px black; /* Corrected box-shadow property */
+}
+
+.navbar button:hover .dropdown-content{
+    display: block;
+}
+
+.navbar ul.collapsed {
+    display: flex; /* Show the list when collapsed */
+    flex-direction: column; /* Stack items vertically */
+    border: 1px solid var(--mid); /* Add border around the navbar */
+}
+
+.navbar .toggle-button {
+    display: none; /* Hide the button by default */
+}
+
+@media (max-width: 768px) {
+    .navbar ul {
+        flex-direction: column; /* Stack items vertically */
+        display: none; /* Hide by default */
+    }
+    .navbar ul.collapsed {
+        display: flex; /* Show the list when not collapsed */
+    }
+    .navbar .toggle-button {
+        display: block; /* Show the button */
+    }
+}
+
+.navbar .dropdown-content a {
+    border-bottom: 1px solid var(--mid);
+    border-left: 1px solid var(--mid);
+}
+.navbar .dropdown-content a:hover {
+    border-bottom: 1px solid var(--blue);
+}
+
+
+.navbar li {
+    float: left;
+}
+
+.navbar img {
+    height: 60px;
+}
+
+/* Container class for centering content */
+.container {
+    width:80%;
+    margin: auto;
+    margin-top: 3em;
+    overflow: hidden;
+    text-align: center;
+}
+
+.container-static {
+    width:80%;
+    margin: auto;
+    margin-top: 3em;
+    overflow: hidden;
+    text-align: center;
+    text-align: justify;
+    width: 65%;
+}
+
+@media (max-width: 925px) {
+    .container {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .container-static {
+        text-align: left;
+        width: 90%;
+    }
+}
+
+/* Text pages and homepage */
+.page {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3em 20px;
+}
+
+.page > section {
+    margin-top: 3em;
+}
+
+.page > .intro {
+    margin-top: 0;
+}
+
+.intro p {
+    max-width: 640px;
+    font-size: 1.15em;
+}
+
+.topic {
+    scroll-margin-top: 20px;
+}
+
+.note {
+    padding: 15px 20px;
+    border-left: 3px solid var(--blue);
+    background-color: var(--mid);
+    color: var(--light);
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.button {
+    padding: 10px 20px;
+    border: 1px solid var(--blue);
+    border-radius: 5px;
+    background-color: var(--blue);
+    color: var(--dark);
+}
+
+.button:hover {
+    background-color: var(--white);
+    color: var(--dark);
+}
+
+.button-outline {
+    background-color: transparent;
+    color: var(--blue);
+}
+
+/* Main skills */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    border: 1px solid var(--mid);
+    box-shadow: 0 0 10px 0 #000000;
+}
+
+.card p {
+    color: var(--light);
+}
+
+.card-more {
+    margin-top: auto;
+    text-decoration: underline;
+}
+
+a.card:hover, .tile:hover {
+    border-color: var(--blue);
+}
+
+.prices {
+    margin-bottom: 20px;
+}
+
+.prices .card {
+    padding-bottom: 5px;
+}
+
+/* Smaller "Další zájmy" links */
+.tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.tile {
+    padding: 10px 16px;
+    border: 1px solid var(--mid);
+    border-radius: 5px;
+}
+
+.contact {
+    margin-bottom: 20px;
+}
+
+a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 2px;
+}
+
+/* Pop-ups */
+dialog {
+    width: min(700px, calc(100% - 30px));
+    max-height: 85dvh;
+    margin: auto;
+    border: 1px solid var(--blue);
+    background-color: var(--dark);
+    color: var(--blue);
+    overflow-y: auto;
+}
+
+dialog::backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.dialog-content {
+    padding: 25px;
+}
+
+.dialog-close {
+    float: right;
+    width: 44px;
+    height: 44px;
+    margin: -10px -10px 0 10px;
+    background: none;
+    color: var(--blue);
+    font-size: 28px;
+}
+
+.dialog-close:hover {
+    color: var(--white);
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.gallery-item {
+    max-width: 400px;
+}
