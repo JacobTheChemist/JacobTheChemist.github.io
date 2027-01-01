@@ -433,8 +433,19 @@ button {
     margin-bottom: 20px;
 }
 
-a.card:hover, .tile:hover {
+a.card:hover, .card-link:hover, .tile:hover {
     border-color: var(--blue);
+}
+
+/* A box with only one link: the link covers the whole box, so a click anywhere follows it */
+.card-link {
+    position: relative;
+}
+
+.card-link a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
 }
 
 /* Smaller "Další zájmy" links */
